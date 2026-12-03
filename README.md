@@ -10,11 +10,11 @@ Baixe a versão mais nova:
 https://github.com/littlerogger/rtv-downloads/releases/latest/download/RTV.apk
 ```
 
-Na TV Box ou no Fire TV, use o app **Downloader**: digite o endereço acima e instale. Depois de instalado, o próprio app avisa quando houver versão nova.
+Na TV Box ou no Fire TV, use o app **Downloader** e digite o código **3200551** (ou o endereço acima). Pelo navegador: `aftv.news/3200551`. Depois de instalado, o próprio app avisa quando houver versão nova.
 
 ## TV LG (webOS)
 
-Arquivo `RTV-LG.ipk`, instalado pelo computador com a TV em Modo Desenvolvedor:
+Arquivo `RTV-LG.ipk`, instalado pelo computador com a TV em Modo Desenvolvedor (atalho: `aftv.news/6818728`):
 
 ```
 https://github.com/littlerogger/rtv-downloads/releases/latest/download/RTV-LG.ipk
