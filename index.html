@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTV — seu reprodutor IPTV na TV, no celular e no PC</title>
+<meta name="description" content="RTV é um reprodutor IPTV (Xtream Codes e M3U) para TV LG, Android, TV Box, Fire TV e Windows, com perfis, Continuar assistindo e sincronização entre aparelhos.">
+<meta property="og:title" content="RTV">
+<meta property="og:description" content="Sua lista IPTV na TV, no celular e no computador, tudo sincronizado.">
+<meta property="og:image" content="img/tv-aovivo.jpg">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="img/icone.png">
+<style>
+:root { --bg: #070a12; --bg2: #0d1220; --bg3: #141b2e; --tx: #f4f1ea; --mut: #8a93a8; --amb: #f5a524; --ver: #ff3b5c; --br: #222a40; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--tx); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.logo { font-weight: 800; letter-spacing: -.04em; position: relative; padding-right: .34em; text-decoration: none; }
+.logo:after { content: ""; position: absolute; right: 0; top: .14em; width: .24em; height: .24em; border-radius: 50%; background: var(--ver); }
+header { position: sticky; top: 0; z-index: 20; background: rgba(7,10,18,.86); border-bottom: 1px solid rgba(34,42,64,.6); }
+@supports (backdrop-filter: blur(8px)) { header { backdrop-filter: blur(10px); background: rgba(7,10,18,.7); } }
+header .wrap { display: flex; align-items: center; height: 64px; gap: 26px; }
+header .logo { font-size: 28px; }
+header nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+header nav a { text-decoration: none; color: var(--mut); } header nav a:hover { color: var(--tx); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; font-family: inherit; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); }
+.pri { background: var(--amb); color: #1a1205; } .sec { background: var(--bg3); color: var(--tx); border: 1px solid var(--br); }
+header .btn { padding: 9px 16px; font-size: 14px; }
+/* hero */
+.hero { position: relative; padding: 70px 0 40px; overflow: hidden; }
+.hero:before { content: ""; position: absolute; inset: -30% -10% auto; height: 120%; background: radial-gradient(ellipse 50% 50% at 25% 30%, #1b2a52 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 80% 20%, #3a1630 0%, transparent 70%); opacity: .8; pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.tag { display: inline-block; font-size: 13px; color: var(--amb); background: rgba(245,165,36,.1); border: 1px solid rgba(245,165,36,.3); padding: 4px 12px; border-radius: 99px; margin-bottom: 18px; }
+h1 { font-size: clamp(36px, 5.4vw, 62px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.03em; }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--amb), var(--ver)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--mut); font-size: 19px; max-width: 540px; margin: 0 0 28px; }
+.acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+.plats { display: flex; gap: 18px; margin-top: 30px; color: var(--mut); font-size: 14px; flex-wrap: wrap; }
+.plats span:before { content: "✓ "; color: var(--amb); }
+/* aparelhos no hero */
+.palco { position: relative; height: 470px; }
+.tv { position: absolute; right: 0; top: 10px; width: 92%; }
+.tv .tela { background: #000; border: 10px solid #151a26; border-radius: 14px; aspect-ratio: 16/9; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); }
+.tv .pe { width: 26%; height: 14px; margin: 0 auto; background: #151a26; border-radius: 0 0 8px 8px; }
+.tela video, .tela img, .cel .tela video, .cel .tela img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cel { position: absolute; left: 0; bottom: 0; width: 34%; max-width: 210px; }
+.cel .tela { aspect-ratio: 390/844; border: 8px solid #151a26; border-radius: 30px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -10px rgba(0,0,0,.9); }
+/* seções */
+section { padding: 80px 0; }
+h2 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -.02em; margin: 0 0 12px; line-height: 1.15; }
+.sub { color: var(--mut); font-size: 18px; max-width: 640px; margin: 0 0 40px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: var(--bg2); border: 1px solid var(--br); border-radius: 18px; padding: 26px; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-4px); border-color: #34405f; }
+.card .ic { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: var(--bg3); margin-bottom: 14px; }
+.card h3 { margin: 0 0 6px; font-size: 19px; } .card p { margin: 0; color: var(--mut); font-size: 15px; }
+/* demo interativa */
+.demo { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; align-items: start; }
+.painel { background: var(--bg2); border: 1px solid var(--br); border-radius: 22px; padding: 22px; }
+.painel h3 { margin: 0 0 4px; } .painel .dica { color: var(--mut); font-size: 14px; margin: 0 0 16px; }
+.tvdemo { position: relative; }
+.tvdemo .tela { aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #000; border: 6px solid #151a26; position: relative; }
+.tvdemo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.tvdemo img.on { opacity: 1; }
+.controle { display: flex; align-items: center; gap: 26px; margin-top: 18px; flex-wrap: wrap; }
+.dpad { position: relative; width: 150px; height: 150px; border-radius: 50%; background: #1a2134; border: 1px solid var(--br); flex: none; }
+.dpad button { position: absolute; width: 46px; height: 46px; border: 0; border-radius: 12px; background: transparent; color: var(--tx); font-size: 20px; cursor: pointer; }
+.dpad button:hover { background: #26304a; }
+.dpad .u { left: 52px; top: 4px; } .dpad .d { left: 52px; bottom: 4px; } .dpad .l { left: 4px; top: 52px; } .dpad .r { right: 4px; top: 52px; }
+.dpad .ok { left: 45px; top: 45px; width: 60px; height: 60px; border-radius: 50%; background: #2a3450; font-size: 14px; font-weight: 700; }
+.dpad .ok:hover { background: #34405f; }
+.botoes { display: flex; flex-direction: column; gap: 10px; }
+.botoes button { background: #1a2134; border: 1px solid var(--br); color: var(--tx); border-radius: 10px; padding: 10px 16px; cursor: pointer; font: inherit; font-size: 14px; }
+.botoes button:hover { background: #26304a; }
+.legenda { flex: 1; min-width: 180px; color: var(--mut); font-size: 15px; }
+.legenda b { color: var(--tx); display: block; font-size: 17px; margin-bottom: 4px; }
+.pisca { animation: pisca .25s; } @keyframes pisca { 50% { transform: scale(.92); } }
+.celdemo { width: 100%; max-width: 300px; margin: 0 auto; position: relative; }
+.celdemo .tela { aspect-ratio: 390/844; border: 9px solid #151a26; border-radius: 36px; overflow: hidden; background: #000; position: relative; }
+.celdemo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+.celdemo img.on { opacity: 1; }
+.hot { position: absolute; background: transparent; border: 0; cursor: pointer; border-radius: 10px; }
+.hot:hover { background: rgba(245,165,36,.16); outline: 2px solid rgba(245,165,36,.5); }
+.abas { position: absolute; left: 0; right: 0; bottom: 0; height: 7.4%; display: flex; }
+.abas .hot { flex: 1; position: static; }
+.alterna { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.alterna button { background: var(--bg3); border: 1px solid var(--br); color: var(--mut); padding: 7px 14px; border-radius: 99px; cursor: pointer; font: inherit; font-size: 13px; }
+.alterna button.on { color: #1a1205; background: var(--amb); border-color: var(--amb); }
+.celdemo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.celdemo.vid video { display: block; } .celdemo.vid .hot, .celdemo.vid .abas { display: none; }
+/* sincronização */
+.sync { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.fluxo { position: relative; height: 320px; }
+.no { position: absolute; background: var(--bg2); border: 1px solid var(--br); border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; z-index: 1; }
+.no small { display: block; color: var(--mut); font-weight: 400; font-size: 13px; }
+.no .e { font-size: 24px; }
+.nuvem { left: 50%; top: 50%; transform: translate(-50%,-50%); border-color: rgba(245,165,36,.5); }
+.n1 { left: 0; top: 0; } .n2 { right: 0; top: 0; } .n3 { left: 0; bottom: 0; } .n4 { right: 0; bottom: 0; }
+.fluxo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fluxo path { stroke: #2c3654; stroke-width: 2; fill: none; stroke-dasharray: 6 8; animation: anda 1.2s linear infinite; }
+@keyframes anda { to { stroke-dashoffset: -28; } }
+.lista-sync { list-style: none; padding: 0; margin: 0; }
+.lista-sync li { padding: 12px 0; border-bottom: 1px solid var(--br); display: flex; gap: 12px; color: var(--mut); }
+.lista-sync li b { color: var(--tx); }
+/* baixar */
+.esc { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.esc button { background: var(--bg2); border: 1px solid var(--br); color: var(--tx); border-radius: 14px; padding: 14px 18px; cursor: pointer; font: inherit; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: border-color .15s, background .15s; }
+.esc button .e { font-size: 22px; }
+.esc button.on { border-color: var(--amb); background: rgba(245,165,36,.08); }
+.guia { background: var(--bg2); border: 1px solid var(--br); border-radius: 20px; padding: 30px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: start; }
+.guia h3 { margin: 0 0 14px; font-size: 22px; }
+.guia ol { margin: 0; padding-left: 0; list-style: none; counter-reset: p; }
+.guia li { counter-increment: p; padding: 8px 0 8px 44px; position: relative; color: #cfd5e2; }
+.guia li:before { content: counter(p); position: absolute; left: 0; top: 6px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg3); color: var(--amb); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.codigo { text-align: center; background: var(--bg3); border-radius: 16px; padding: 20px 26px; min-width: 220px; }
+.codigo .n { font-size: 40px; font-weight: 800; letter-spacing: .08em; color: var(--amb); font-variant-numeric: tabular-nums; }
+.codigo small { color: var(--mut); display: block; }
+.codigo button { margin-top: 10px; }
+kbd { background: var(--bg3); border: 1px solid var(--br); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font: inherit; font-size: 13px; }
+/* faq */
+details { background: var(--bg2); border: 1px solid var(--br); border-radius: 14px; padding: 18px 22px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+summary:after { content: "+"; color: var(--amb); font-size: 22px; line-height: 1; transition: transform .2s; }
+details[open] summary:after { transform: rotate(45deg); }
+details p { color: var(--mut); margin: 12px 0 0; }
+.aviso { border: 1px solid rgba(255,59,92,.35); background: rgba(255,59,92,.06); border-radius: 16px; padding: 20px 24px; color: #d7c4c9; font-size: 15px; }
+footer { border-top: 1px solid var(--br); padding: 34px 0 50px; color: var(--mut); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.rev { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.rev.vis { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; transition: none; } .fluxo path { animation: none; } }
+@media (max-width: 900px) {
+  header nav { display: none; }
+  .hero .wrap, .demo, .sync, .guia { grid-template-columns: 1fr; }
+  .palco { height: auto; aspect-ratio: 1.15; }
+  .cards { grid-template-columns: 1fr; }
+  section { padding: 56px 0; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">rtv</a>
+  <nav><a href="#recursos">Recursos</a><a href="#experimente">Experimente</a><a href="#sincronia">Sincronia</a><a href="#baixar">Baixar</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn pri" href="#baixar">Baixar</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Grátis · versão <span id="ver">1.18</span></span>
+    <h1>Sua lista IPTV, <em>bonita</em> em qualquer tela.</h1>
+    <p class="lead">O RTV é um reprodutor para Xtream Codes e M3U. Ao vivo com guia de programação, filmes, séries e "Continuar assistindo" que acompanha você da TV para o celular.</p>
+    <div class="acoes"><a class="btn pri" href="#baixar">⬇ Baixar o RTV</a><a class="btn sec" href="#experimente">▶ Experimentar aqui</a></div>
+    <div class="plats"><span>TV LG (webOS)</span><span>Android e TV Box</span><span>Fire TV</span><span>Windows</span></div>
+  </div>
+  <div class="palco">
+    <div class="tv"><div class="tela"><video src="img/tv-demo.mp4" poster="img/tv-aovivo.jpg" autoplay muted loop playsinline></video></div><div class="pe"></div></div>
+    <div class="cel"><div class="tela"><video src="img/cel-demo.mp4" poster="img/cel-inicio.jpg" autoplay muted loop playsinline></video></div></div>
+  </div>
+</div></div>
+
+<section id="recursos"><div class="wrap">
+  <h2 class="rev">Feito para o sofá. E para o ônibus.</h2>
+  <p class="sub rev">Na TV, tudo funciona só com as setas e o OK do controle. No celular, por toque, com mini-player e picture-in-picture.</p>
+  <div class="cards">
+    <div class="card rev"><div class="ic">📺</div><h3>Ao vivo com prévia</h3><p>Navegue pelos canais vendo a prévia ao lado e o que passa agora e depois, pelo guia de programação.</p></div>
+    <div class="card rev"><div class="ic">⏯</div><h3>Continuar assistindo</h3><p>Parou o filme na TV? Continue do mesmo ponto no celular ou no computador.</p></div>
+    <div class="card rev"><div class="ic">🎞</div><h3>Séries sem pausa</h3><p>Pula a abertura quando há marcação, segue para o próximo episódio e passa de uma temporada para a outra sozinho.</p></div>
+    <div class="card rev"><div class="ic">👨‍👩‍👧</div><h3>Perfis da família</h3><p>Cada pessoa com seu avatar, favoritos e histórico, na mesma conta.</p></div>
+    <div class="card rev"><div class="ic">🔀</div><h3>Canais organizados</h3><p>O mesmo canal em 4K, FHD e HD vira um só. Se uma fonte cair, ele troca para outra sozinho.</p></div>
+    <div class="card rev"><div class="ic">☁️</div><h3>Sempre atualizado</h3><p>As novidades chegam pela internet ao abrir o app, sem reinstalar nada.</p></div>
+  </div>
+</div></section>
+
+<section id="experimente" style="background:linear-gradient(180deg,transparent,#0a0f1c 20%,#0a0f1c 80%,transparent)"><div class="wrap">
+  <h2 class="rev">Experimente agora</h2>
+  <p class="sub rev">Use o controle virtual na TV e toque no celular. As telas são do app de verdade, com um catálogo de demonstração.</p>
+  <div class="demo">
+    <div class="painel rev">
+      <h3>Na TV, com o controle</h3>
+      <p class="dica">Clique nas setas e no OK, ou use as setas do teclado, Enter e Esc.</p>
+      <div class="tvdemo"><div class="tela" id="tvTela">
+        <img data-t="aovivo" src="img/tv-aovivo.jpg" alt="Ao vivo com prévia e guia" class="on">
+        <img data-t="player" src="img/tv-player.jpg" alt="Canal em tela cheia" loading="lazy">
+        <img data-t="filmes" src="img/tv-filmes.jpg" alt="Filmes" loading="lazy">
+        <img data-t="filme" src="img/tv-filme.jpg" alt="Detalhes do filme" loading="lazy">
+        <img data-t="serie" src="img/tv-serie.jpg" alt="Série com temporadas" loading="lazy">
+      </div></div>
+      <div class="controle">
+        <div class="dpad" id="dpad">
+          <button class="u" data-k="up" aria-label="Para cima">▲</button><button class="l" data-k="left" aria-label="Esquerda">◀</button>
+          <button class="ok" data-k="ok">OK</button>
+          <button class="r" data-k="right" aria-label="Direita">▶</button><button class="d" data-k="down" aria-label="Para baixo">▼</button>
+        </div>
+        <div class="botoes"><button data-k="back">↩ Voltar</button><button data-k="home">⌂ Início</button></div>
+        <div class="legenda" id="tvLeg"></div>
+      </div>
+    </div>
+    <div class="painel rev">
+      <h3>No celular, por toque</h3>
+      <p class="dica">Toque nas abas de baixo, num canal ou numa capa.</p>
+      <div class="alterna"><button class="on" data-m="toque">Tocar</button><button data-m="vid">Ver vídeo</button></div>
+      <div class="celdemo" id="cel"><div class="tela">
+        <img data-c="inicio" src="img/cel-inicio.jpg" alt="Início com Continuar assistindo" class="on">
+        <img data-c="aovivo" src="img/cel-aovivo.jpg" alt="Ao vivo" loading="lazy">
+        <img data-c="player" src="img/cel-player.jpg" alt="Player" loading="lazy">
+        <img data-c="filmes" src="img/cel-filmes.jpg" alt="Filmes" loading="lazy">
+        <img data-c="serie" src="img/cel-serie.jpg" alt="Série" loading="lazy">
+        <video src="img/cel-demo.mp4" muted loop playsinline preload="none"></video>
+        <button class="hot" id="celMeio" style="left:2%;right:2%;top:12%;height:60%" aria-label="Abrir"></button>
+        <div class="abas"><button class="hot" data-a="inicio" aria-label="Início"></button><button class="hot" data-a="aovivo" aria-label="Ao vivo"></button><button class="hot" data-a="filmes" aria-label="Filmes"></button><button class="hot" data-a="serie" aria-label="Séries"></button><button class="hot" data-a="inicio" aria-label="Ajustes"></button></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sincronia"><div class="wrap sync">
+  <div>
+    <h2 class="rev">Uma conta. Todos os aparelhos.</h2>
+    <p class="sub rev">Entre com a mesma conta RTV em cada aparelho e tudo fica igual em todos.</p>
+    <ul class="lista-sync rev">
+      <li>📋 <span><b>Sua lista</b> configurada uma vez só, sem digitar servidor e senha com o controle.</span></li>
+      <li>⭐ <span><b>Favoritos</b> e <b>perfis</b> iguais na TV e no celular.</span></li>
+      <li>⏱ <span><b>Onde você parou</b> em cada filme e episódio.</span></li>
+    </ul>
+  </div>
+  <div class="fluxo rev">
+    <svg viewBox="0 0 500 320" preserveAspectRatio="none" aria-hidden="true"><path d="M90 40 Q250 40 250 160"/><path d="M410 40 Q250 40 250 160"/><path d="M90 280 Q250 280 250 160"/><path d="M410 280 Q250 280 250 160"/></svg>
+    <div class="no n1"><span class="e">📺</span><span>TV LG<small>sala</small></span></div>
+    <div class="no n2"><span class="e">📱</span><span>Celular<small>no caminho</small></span></div>
+    <div class="no nuvem"><span class="logo" style="font-size:26px">rtv</span><span>Sua conta<small>tudo sincronizado</small></span></div>
+    <div class="no n3"><span class="e">📦</span><span>TV Box<small>quarto</small></span></div>
+    <div class="no n4"><span class="e">💻</span><span>Computador<small>escritório</small></span></div>
+  </div>
+</div></section>
+
+<section id="baixar" style="background:#0a0f1c"><div class="wrap">
+  <h2 class="rev">Baixar o RTV</h2>
+  <p class="sub rev">Escolha seu aparelho para ver como instalar.</p>
+  <div class="esc" id="esc">
+    <button data-d="android" class="on"><span class="e">📱</span>Celular Android</button>
+    <button data-d="box"><span class="e">📦</span>TV Box / Fire TV</button>
+    <button data-d="lg"><span class="e">📺</span>TV LG</button>
+    <button data-d="win"><span class="e">💻</span>Windows</button>
+    <button data-d="ios"><span class="e">🍎</span>iPhone</button>
+  </div>
+  <div class="guia" id="guia"></div>
+</div></section>
+
+<section id="duvidas"><div class="wrap">
+  <h2 class="rev">Dúvidas</h2>
+  <div style="margin-top:26px">
+    <details class="rev"><summary>O RTV vem com canais?</summary><p>Não. O RTV é só um reprodutor: você precisa de uma lista própria (Xtream Codes ou M3U) do seu provedor.</p></details>
+    <details class="rev"><summary>É pago?</summary><p>Não, o aplicativo é gratuito.</p></details>
+    <details class="rev"><summary>Preciso criar conta?</summary><p>Não é obrigatório: dá para usar só com a lista. A conta serve para levar lista, perfis, favoritos e progresso para todos os aparelhos.</p></details>
+    <details class="rev"><summary>Como atualizo?</summary><p>O app se atualiza sozinho ao abrir. No Android, quando há uma versão nova do instalador, ele avisa e baixa para você. Também dá para procurar em Ajustes › Versão.</p></details>
+    <details class="rev"><summary>Funciona no navegador?</summary><p>Não. Navegadores bloqueiam a maioria das listas IPTV e vídeos em http. Por isso existe o programa para Windows, que não tem essa limitação.</p></details>
+  </div>
+  <p class="aviso rev" style="margin-top:30px"><b>Aviso:</b> o RTV não fornece, hospeda nem vende canais, filmes, séries ou listas. É um reprodutor de mídia, como outros players. As imagens desta página usam um catálogo fictício de demonstração. Use apenas conteúdo que você tem direito de acessar.</p>
+</div></section>
+
+<footer><div class="wrap"><span class="logo" style="font-size:24px">rtv</span><span>Reprodutor IPTV para TV, celular e computador.</span></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var REL = 'https://github.com/littlerogger/rtv-downloads/releases/latest/download/';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* versão mais recente */
+  fetch('https://api.github.com/repos/littlerogger/rtv-downloads/releases/latest').then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.tag_name) $('#ver').textContent = d.tag_name.replace(/^v/, ''); }).catch(function () {});
+
+  /* aparecer ao rolar */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+  }, { threshold: .12 }) : null;
+  $$('.rev').forEach(function (el) { io ? io.observe(el) : el.classList.add('vis'); });
+
+  /* ===== TV com controle ===== */
+  var TV = {
+    aovivo: { leg: '<b>Ao vivo</b>A prévia toca ao lado enquanto você escolhe. OK abre o canal em tela cheia.', ok: 'player', back: null, down: 'filmes', right: 'filmes' },
+    player: { leg: '<b>Tela cheia</b>▲▼ trocam de canal, OK abre a barra de botões. Voltar retorna à lista.', back: 'aovivo', up: 'player', down: 'player', ok: 'player' },
+    filmes: { leg: '<b>Filmes</b>Capas em grade, separadas por categoria. OK abre os detalhes.', ok: 'filme', back: 'aovivo', up: 'aovivo', down: 'serie', left: 'aovivo', right: 'serie' },
+    filme: { leg: '<b>Detalhes</b>Sinopse, ano e nota. Assistir continua de onde você parou.', back: 'filmes', ok: 'filme' },
+    serie: { leg: '<b>Séries</b>Temporadas e episódios. No fim de um episódio, o próximo começa sozinho.', back: 'filmes', up: 'filmes', left: 'filmes', ok: 'serie' }
+  };
+  var tvAt = 'aovivo';
+  function tvShow(t) {
+    tvAt = t;
+    $$('#tvTela img').forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-t') === t); });
+    $('#tvLeg').innerHTML = TV[t].leg;
+  }
+  function tvKey(k) {
+    var nx = k === 'home' ? 'aovivo' : TV[tvAt][k];
+    var b = $('[data-k="' + k + '"]'); if (b) { b.classList.remove('pisca'); void b.offsetWidth; b.classList.add('pisca'); }
+    if (nx) tvShow(nx);
+  }
+  $$('[data-k]').forEach(function (b) { b.addEventListener('click', function () { tvKey(b.getAttribute('data-k')); }); });
+  var tvVisivel = false;
+  if (io) new IntersectionObserver(function (es) { tvVisivel = es[0].isIntersecting; }).observe($('#tvTela'));
+  document.addEventListener('keydown', function (e) {
+    if (!tvVisivel) return;
+    var m = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', Escape: 'back', Backspace: 'back' }[e.key];
+    if (m) { e.preventDefault(); tvKey(m); }
+  });
+  tvShow('aovivo');
+
+  /* ===== celular por toque ===== */
+  var cel = $('#cel'), celAt = 'inicio';
+  var MEIO = { inicio: 'serie', aovivo: 'player', filmes: 'serie', serie: 'player', player: 'aovivo' };
+  function celShow(c) { celAt = c; $$('#cel img').forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-c') === c); }); }
+  $$('#cel .abas .hot').forEach(function (b) { b.addEventListener('click', function () { celShow(b.getAttribute('data-a')); }); });
+  $('#celMeio').addEventListener('click', function () { celShow(MEIO[celAt]); });
+  $$('.alterna button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.alterna button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var vid = b.getAttribute('data-m') === 'vid', v = $('video', cel);
+      cel.classList.toggle('vid', vid);
+      if (vid) { v.currentTime = 0; v.play(); } else v.pause();
+    });
+  });
+
+  /* ===== baixar ===== */
+  var G = {
+    android: { t: 'Celular Android', p: ['Toque no botão abaixo para baixar o <b>RTV.apk</b>.', 'Abra o arquivo baixado. Se o Android pedir, permita instalar apps desta fonte.', 'Toque em Instalar e abra o RTV.', 'Entre com sua conta RTV ou com a sua lista.'], b: ['⬇ Baixar para Android', REL + 'RTV.apk'] },
+    box: { t: 'TV Box e Fire TV', p: ['Instale o app <b>Downloader</b> (da loja da sua TV Box ou do Fire TV).', 'Abra o Downloader e digite o código ao lado.', 'Confirme a instalação. Se pedir, permita instalar apps do Downloader.', 'Abra o RTV e entre com sua conta ou lista.'], b: ['⬇ Baixar o APK', REL + 'RTV.apk'], cod: '3200551' },
+    lg: { t: 'TV LG (webOS)', p: ['Na TV, instale o app <b>Developer Mode</b> da LG e ative o modo desenvolvedor.', 'No computador, instale as ferramentas <b>webOS CLI</b> e conecte à TV.', 'Baixe o arquivo abaixo e instale com <kbd>ares-install RTV-LG.ipk</kbd>.', 'Depois disso, o RTV se atualiza sozinho pela internet.'], b: ['⬇ Baixar para TV LG', REL + 'RTV-LG.ipk'] },
+    win: { t: 'Windows', p: ['Baixe o instalador <b>RTV-Setup.exe</b>.', 'Abra o arquivo. Se o Windows avisar "protegeu o computador", clique em <b>Mais informações › Executar assim mesmo</b>.', 'O RTV abre sozinho e cria um atalho na área de trabalho.', 'Use o mouse ou o teclado: <kbd>Enter</kbd> = OK, <kbd>Esc</kbd> = Voltar, <kbd>F11</kbd> = tela cheia.'], b: ['⬇ Baixar para Windows', REL + 'RTV-Setup.exe'] },
+    ios: { t: 'iPhone e iPad', p: ['Ainda não disponível.', 'A versão para iPhone está nos planos. Enquanto isso, use no Android, na TV ou no computador.'] }
+  };
+  function guia(d) {
+    var g = G[d];
+    $$('#esc button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-d') === d); });
+    $('#guia').innerHTML = '<div><h3>' + g.t + '</h3><ol>' + g.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      (g.b ? '<p style="margin:22px 0 0"><a class="btn pri" href="' + g.b[1] + '">' + g.b[0] + '</a></p>' : '') + '</div>' +
+      (g.cod ? '<div class="codigo"><small>Código no Downloader</small><div class="n">' + g.cod + '</div><button class="btn sec" id="copiar">Copiar código</button></div>' : '');
+    var c = $('#copiar');
+    if (c) c.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(g.cod) : Promise.reject()).then(function () { c.textContent = 'Copiado ✓'; }, function () {}); };
+  }
+  $$('#esc button').forEach(function (b) { b.addEventListener('click', function () { guia(b.getAttribute('data-d')); }); });
+  var ua = navigator.userAgent;
+  guia(/AFT|BRAVIA|Android TV|SMART-TV/i.test(ua) ? 'box' : /Android/i.test(ua) ? 'android' : /iPhone|iPad/i.test(ua) ? 'ios' : /Windows/i.test(ua) ? 'win' : 'android');
+})();
+</script>
+</body>
+</html>
